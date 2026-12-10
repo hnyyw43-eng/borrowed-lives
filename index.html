@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Borrowed Lives — Film Festival</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#3D464A;
+  --panel:#475156;
+  --card:#525D61;
+  --ink:#EDE9DD;
+  --muted:#B4BEB9;
+  --accent:#D99072;
+  --accent-2:#A9C0B2;
+  --line:rgba(237,233,221,.16);
+  --line-soft:rgba(237,233,221,.09);
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;
+  --sans:"Inter",-apple-system,"Segoe UI",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:78px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 var(--sans);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(1100px 640px at 78% -10%,rgba(217,144,114,.12),transparent 60%),
+    radial-gradient(900px 560px at -5% 100%,rgba(169,192,178,.08),transparent 55%),
+    linear-gradient(rgba(237,233,221,.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(237,233,221,.03) 1px,transparent 1px);
+  background-size:auto,auto,72px 72px,72px 72px}
+a{color:inherit;text-decoration:none}
+button,label{font:inherit}
+h1,h2,h3,p{margin:0}
+img{display:block}
+
+.progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--accent);z-index:20;transition:width .1s linear}
+
+header{position:sticky;top:0;z-index:9;background:rgba(61,70,74,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav{max-width:1100px;margin:auto;padding:15px 26px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-family:var(--serif);font-size:16px;letter-spacing:.18em}
+nav .links{display:flex;gap:26px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+nav a{position:relative;transition:color .25s}
+nav a:hover{color:var(--accent)}
+
+main{max-width:1100px;margin:auto;padding:0 26px;position:relative;z-index:1}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;color:var(--accent);font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:600}
+.eyebrow:before{content:"";width:28px;height:1px;background:var(--accent)}
+
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- hero ---------- */
+.hero{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:54px;padding:96px 0 72px}
+.hero-art{position:relative;aspect-ratio:4/5;width:100%;max-width:380px;justify-self:end}
+.hp{position:absolute;display:block;aspect-ratio:2/3;overflow:hidden;border:1px solid var(--line);background:var(--card);transition:transform .35s ease}
+.hp img{width:100%;height:100%;object-fit:cover;object-position:center top}
+.hp.b{width:54%;right:2%;top:0;transform:rotate(6deg);z-index:1}
+.hp.c{width:54%;left:0;bottom:0;transform:rotate(-6deg);z-index:2}
+.hp.a{width:60%;left:14%;top:8%;transform:rotate(1deg);z-index:3;box-shadow:0 24px 44px -26px rgba(0,0,0,.65)}
+.hero-art:hover .hp.b{transform:rotate(8deg) translateY(-4px)}
+.hero-art:hover .hp.c{transform:rotate(-8deg) translateY(4px)}
+.hero-caption{position:absolute;bottom:-14px;left:50%;transform:translateX(-50%);white-space:nowrap;z-index:4;background:var(--bg);border:1px solid var(--line);padding:7px 14px;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+h1{font:normal clamp(56px,9vw,108px)/.9 var(--serif);letter-spacing:-.03em;margin:24px 0 26px}
+h1 em{font-style:italic;color:var(--accent)}
+.hero p{font-size:18px;line-height:1.65;max-width:460px;color:var(--muted)}
+.button{display:inline-flex;align-items:center;gap:10px;margin-top:30px;padding:13px 22px;border:1px solid rgba(237,233,221,.4);color:var(--ink);font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;background:transparent;transition:.25s}
+.button .arr{transition:transform .25s}
+.button:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.button:hover .arr{transform:translateX(4px)}
+
+/* ---------- marquee ---------- */
+.marquee{overflow:hidden;border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);padding:14px 0;position:relative;z-index:1}
+.marquee-track{display:flex;gap:34px;width:max-content;animation:scroll 28s linear infinite;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.marquee-track span{white-space:nowrap}
+.marquee-track .dot{color:var(--accent)}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* ---------- section shell ---------- */
+section{padding:72px 0}
+h2{font:normal clamp(30px,4.4vw,44px)/1.12 var(--serif);letter-spacing:-.015em;margin:14px 0 0}
+.wrap{position:relative}
+.watermark{position:absolute;top:-14px;right:0;font:600 clamp(70px,10vw,120px)/1 var(--serif);color:rgba(237,233,221,.06);letter-spacing:-.04em;pointer-events:none;user-select:none}
+
+/* ---------- gallery band ---------- */
+.gallery{background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:56px 0 48px;position:relative;z-index:1}
+.gallery-inner{max-width:1100px;margin:0 auto;padding:0 26px}
+.strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(178px,1fr);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;scrollbar-width:thin}
+.card{scroll-snap-align:start;display:flex;flex-direction:column;gap:10px}
+.card-poster{position:relative;display:block;aspect-ratio:2/3;background:var(--card);border:1px solid var(--line);overflow:hidden;transition:border-color .3s}
+.card-poster img{width:100%;height:100%;object-fit:cover;object-position:center top;transition:transform .5s ease}
+.card-poster .badge{position:absolute;top:0;left:0;z-index:1;padding:5px 9px;font-size:10px;letter-spacing:.14em;background:rgba(61,70,74,.85);border-right:1px solid var(--line);border-bottom:1px solid var(--line);color:var(--muted)}
+.card:hover .card-poster{border-color:var(--accent)}
+.card:hover .card-poster img{transform:scale(1.05)}
+.card-title{font:normal 17px/1.3 var(--serif)}
+.card-meta{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.card:hover .card-meta{color:var(--accent-2)}
+
+/* ---------- statement ---------- */
+.intro{display:grid;grid-template-columns:1fr 1.35fr;gap:56px;border-bottom:1px solid var(--line);padding-bottom:72px}
+.intro p{color:var(--muted);max-width:580px}
+.intro p + p{margin-top:14px}
+.intro .lead{font:italic 21px/1.5 var(--serif);color:var(--ink);margin-bottom:16px}
+blockquote{margin:26px 0 0;padding-left:20px;border-left:2px solid var(--accent);font:italic 22px/1.5 var(--serif);color:var(--ink)}
+
+/* ---------- film list ---------- */
+.films{margin-top:16px;border-top:1px solid var(--line)}
+.film{position:relative;display:grid;grid-template-columns:104px 34px 1fr;gap:26px;padding:30px 0;align-items:start;border-bottom:1px solid var(--line);transition:background .3s}
+.film:before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--accent);transform:scaleY(0);transform-origin:top;transition:transform .3s ease}
+.film:hover{background:rgba(237,233,221,.04)}
+.film:hover:before{transform:scaleY(1)}
+.film .num{font:normal 13px var(--serif);color:var(--muted);letter-spacing:.1em;padding-top:4px;transition:color .25s}
+.film:hover .num{color:var(--accent)}
+.poster{position:relative;display:block;aspect-ratio:2/3;background:var(--card);border:1px solid var(--line);overflow:hidden;transition:.3s}
+.poster img{width:100%;height:100%;object-fit:cover;object-position:center top}
+.poster:hover{border-color:var(--accent)}
+.meta{font-size:11px;color:var(--accent);letter-spacing:.14em;text-transform:uppercase}
+h3{font:normal 27px/1.2 var(--serif);margin:8px 0 6px}
+.film p{color:var(--muted);max-width:650px}
+.question{margin-top:9px;color:var(--ink);font-style:italic;font-size:15px}
+.small{font-size:13px;color:var(--muted)}
+
+/* ---------- trailer ---------- */
+.trailer{display:grid;grid-template-columns:1fr 1.35fr;gap:44px;align-items:center;border-bottom:1px solid var(--line)}
+.video{aspect-ratio:16/9;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);text-align:center;position:relative;overflow:hidden}
+.video video{position:absolute;inset:0;width:100%;height:100%;background:#000}
+.video strong{font:normal 26px var(--serif);letter-spacing:.02em}
+.video p{font-size:13px;color:var(--muted);margin-top:8px}
+
+footer{max-width:1100px;margin:auto;padding:26px 26px 34px;display:flex;justify-content:space-between;color:var(--muted);font-size:12px;letter-spacing:.04em;gap:16px}
+footer a:hover{color:var(--accent)}
+input[type=file]{display:none}
+
+@media(prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  .marquee-track{animation:none}
+  html{scroll-behavior:auto}
+}
+@media(max-width:760px){
+  nav{padding:13px 18px;flex-wrap:wrap;gap:8px}
+  nav .links{gap:16px;font-size:11px}
+  main{padding:0 20px}
+  .intro,.trailer{grid-template-columns:1fr;gap:36px}
+  .hero{padding:60px 0 52px;grid-template-columns:1fr}
+  .hero p{font-size:17px}
+  .hero-art{aspect-ratio:4/5;max-width:320px;justify-self:center;margin-top:8px}
+  section{padding:52px 0}
+  .gallery{padding:44px 0 38px}
+  .gallery-inner{padding:0 20px}
+  .film{grid-template-columns:82px 1fr;gap:16px}
+  .film .num{display:none}
+  h3{font-size:22px}
+  footer{flex-direction:column;gap:8px}
+}
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+
+<header>
+  <nav>
+    <a class="logo" href="#home">BORROWED LIVES</a>
+    <div class="links">
+      <a href="#gallery">Gallery</a>
+      <a href="#about">About</a>
+      <a href="#films">Films</a>
+      <a href="#trailer">Trailer</a>
+    </div>
+  </nav>
+</header>
+
+<main id="home">
+  <div class="hero reveal">
+    <div>
+      <div class="eyebrow">Independent film festival · Five films</div>
+      <h1>Borrowed<br><em>Lives</em></h1>
+      <p>Five films. Five borrowed identities. One question: who gets to decide who you are?</p>
+      <a class="button" href="#gallery">Explore the films <span class="arr">→</span></a>
+    </div>
+    <div class="hero-art">
+      <a class="hp b" href="#film-01"><img src="assets/poster-01.jpg" alt="Face/Off poster" loading="lazy"></a>
+      <a class="hp c" href="#film-05"><img src="assets/poster-05.jpg" alt="Shadow poster" loading="lazy"></a>
+      <a class="hp a" href="#film-03"><img src="assets/poster-03.jpg" alt="The Talented Mr. Ripley poster" loading="lazy"></a>
+    </div>
+  </div>
+</main>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Physical identity</span><span class="dot">·</span>
+    <span>Genetic identity</span><span class="dot">·</span>
+    <span>Social identity</span><span class="dot">·</span>
+    <span>Professional identity</span><span class="dot">·</span>
+    <span>Substitute identity</span><span class="dot">·</span>
+    <span>Physical identity</span><span class="dot">·</span>
+    <span>Genetic identity</span><span class="dot">·</span>
+    <span>Social identity</span><span class="dot">·</span>
+    <span>Professional identity</span><span class="dot">·</span>
+    <span>Substitute identity</span><span class="dot">·</span>
+  </div>
+</div>
+
+<!-- ============ gallery: five films at once ============ -->
+<section id="gallery" class="gallery">
+  <div class="gallery-inner reveal">
+    <div class="strip">
+      <article class="card">
+        <a class="card-poster" href="#film-01">
+          <span class="badge">01</span>
+          <img src="assets/poster-01.jpg" alt="Face/Off (1997) poster" loading="lazy">
+        </a>
+        <span class="card-title">Face/Off</span>
+        <span class="card-meta">Physical identity</span>
+      </article>
+      <article class="card">
+        <a class="card-poster" href="#film-02">
+          <span class="badge">02</span>
+          <img src="assets/poster-02.jpg" alt="Gattaca (1997) poster" loading="lazy">
+        </a>
+        <span class="card-title">Gattaca</span>
+        <span class="card-meta">Genetic identity</span>
+      </article>
+      <article class="card">
+        <a class="card-poster" href="#film-03">
+          <span class="badge">03</span>
+          <img src="assets/poster-03.jpg" alt="The Talented Mr. Ripley (1999) poster" loading="lazy">
+        </a>
+        <span class="card-title">The Talented Mr. Ripley</span>
+        <span class="card-meta">Social identity</span>
+      </article>
+      <article class="card">
+        <a class="card-poster" href="#film-04">
+          <span class="badge">04</span>
+          <img src="assets/poster-04.jpg" alt="Catch Me If You Can (2002) poster" loading="lazy">
+        </a>
+        <span class="card-title">Catch Me If You Can</span>
+        <span class="card-meta">Professional identity</span>
+      </article>
+      <article class="card">
+        <a class="card-poster" href="#film-05">
+          <span class="badge">05</span>
+          <img src="assets/poster-05.jpg" alt="Shadow (2018) poster" loading="lazy">
+        </a>
+        <span class="card-title">Shadow</span>
+        <span class="card-meta">Substitute identity</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<main>
+  <section id="about" class="intro reveal">
+    <div class="wrap">
+      <div class="eyebrow">01 / Curatorial statement</div>
+      <h2>Becoming<br>someone else.</h2>
+      <span class="watermark">01</span>
+    </div>
+    <div>
+      <p class="lead">What happens when the life you desire belongs to someone else?</p>
+      <p>Borrowed Lives brings together five films from American and Chinese cinema to explore how identity can be constructed, performed and transformed. In a society where appearances, professional titles and digital profiles increasingly shape how we are perceived, these stories invite us to reconsider the gap between who we are and how others recognise us.</p>
+      <p>Across five distinct cinematic worlds, the festival explores the desire, freedom and uncertainty of living through another identity.</p>
+      <blockquote>If identity can be performed, what makes it real?</blockquote>
+    </div>
+  </section>
+
+  <section id="films" class="reveal">
+    <div class="wrap" style="margin-bottom:16px">
+      <div class="eyebrow">02 / The films</div>
+      <h2>Five films. Five identities.</h2>
+      <span class="watermark">02</span>
+    </div>
+    <div class="films">
+
+      <article class="film" id="film-01">
+        <a class="poster" href="#gallery"><img src="assets/poster-01.jpg" alt="Face/Off theatrical poster" loading="lazy"></a>
+        <span class="num">01</span>
+        <div>
+          <div class="meta">Physical identity</div>
+          <h3>Face/Off</h3>
+          <p class="small">1997 · John Woo · Action thriller</p>
+          <p>FBI agent Sean Archer has spent years pursuing Castor Troy, the terrorist responsible for his son's death. When Troy falls into a coma, Archer undergoes an experimental surgical procedure to take on his enemy's face and obtain information about a planned attack. However, Troy unexpectedly awakens and assumes Archer's appearance, taking over his career and family life. Trapped behind the face of his greatest enemy, Archer must struggle to reclaim his identity and protect the people he loves.</p>
+          <p class="question">Can a face determine who we are?</p>
+        </div>
+      </article>
+
+      <article class="film" id="film-02">
+        <a class="poster" href="#gallery"><img src="assets/poster-02.jpg" alt="Gattaca theatrical poster" loading="lazy"></a>
+        <span class="num">02</span>
+        <div>
+          <div class="meta">Genetic identity</div>
+          <h3>Gattaca</h3>
+          <p class="small">1997 · Andrew Niccol · Science fiction</p>
+          <p>In a future society where genetic engineering determines social status and professional opportunities, Vincent Freeman is naturally conceived and considered genetically inferior. Despite his dream of becoming an astronaut, his biological profile prevents him from pursuing a career in space exploration. Determined to overcome these restrictions, Vincent assumes the identity of Jerome Morrow, a genetically privileged former athlete who has become paralysed. Under this borrowed identity, he secures a position at the Gattaca Aerospace Corporation. However, a murder investigation threatens to expose his secret.</p>
+          <p class="question">Should biology decide our future?</p>
+        </div>
+      </article>
+
+      <article class="film" id="film-03">
+        <a class="poster" href="#gallery"><img src="assets/poster-03.jpg" alt="The Talented Mr. Ripley theatrical poster" loading="lazy"></a>
+        <span class="num">03</span>
+        <div>
+          <div class="meta">Social identity</div>
+          <h3>The Talented Mr. Ripley</h3>
+          <p class="small">1999 · Anthony Minghella · Psychological thriller</p>
+          <p>Set in the late 1950s, the film follows Tom Ripley, a young man of modest means who is hired by a wealthy businessman to travel to Italy and persuade his son, Dickie Greenleaf, to return to America. Fascinated by Dickie's wealth, freedom and privileged lifestyle, Tom gradually becomes obsessed with becoming part of his world. When Dickie begins to distance himself, Tom's desire for belonging turns into deception and violence. He assumes Dickie's identity, maintaining a fragile existence built on lies.</p>
+          <p class="question">What does it cost to become someone you envy?</p>
+        </div>
+      </article>
+
+      <article class="film" id="film-04">
+        <a class="poster" href="#gallery"><img src="assets/poster-04.jpg" alt="Catch Me If You Can theatrical poster" loading="lazy"></a>
+        <span class="num">04</span>
+        <div>
+          <div class="meta">Professional identity</div>
+          <h3>Catch Me If You Can</h3>
+          <p class="small">2002 · Steven Spielberg · Crime comedy-drama</p>
+          <p>Following his parents' separation, teenage Frank Abagnale Jr. runs away from home and survives by reinventing himself through deception and cheque fraud. With remarkable confidence and an ability to imitate others, he successfully passes himself off as an airline pilot, a doctor and a lawyer, gaining access to worlds of wealth, prestige and professional authority. Meanwhile, FBI agent Carl Hanratty begins a relentless pursuit to bring him to justice. Beneath Frank's seemingly glamorous adventures lies a young man's longing for security, belonging and recognition.</p>
+          <p class="question">Why do we trust the appearance of authority?</p>
+        </div>
+      </article>
+
+      <article class="film" id="film-05">
+        <a class="poster" href="#gallery"><img src="assets/poster-05.jpg" alt="Shadow (2018) theatrical poster" loading="lazy"></a>
+        <span class="num">05</span>
+        <div>
+          <div class="meta">Substitute identity</div>
+          <h3>Shadow</h3>
+          <p class="small">2018 · Zhang Yimou · Historical drama · China</p>
+          <p>Set in the fictional ancient Chinese kingdom of Pei, Shadow follows Jingzhou, a man secretly trained from childhood to serve as the double of military commander Ziyu. After Ziyu is severely wounded, Jingzhou assumes his public identity while the real commander remains hidden, plotting to reclaim a strategically important city. Drawn into a dangerous world of political rivalry, military conflict and personal loyalties, Jingzhou increasingly struggles between obedience and his desire for freedom.</p>
+          <p class="question">If no one can tell the difference, whose life is it?</p>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="trailer" class="trailer reveal">
+    <div>
+      <div class="eyebrow">03 / Festival trailer</div>
+      <h2>Behind<br>the mask.</h2>
+      <p class="small" style="margin-top:14px">A short journey through five lives and the identities they borrow.</p>
+      <label class="button" for="pick">Select trailer video</label>
+      <input id="pick" type="file" accept="video/*">
+    </div>
+    <div class="video">
+      <div id="placeholder">
+        <strong>Borrowed Lives</strong>
+        <p>Festival trailer · video to be added</p>
+      </div>
+      <video id="player" controls hidden style="display:none"></video>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>BORROWED LIVES / Film Festival</span>
+  <span>This is a student project · <a href="#home">Back to top ↑</a></span>
+</footer>
+
+<script>
+const bar = document.getElementById('progress');
+addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const p = h.scrollTop / (h.scrollHeight - h.clientHeight) * 100;
+  bar.style.width = p + '%';
+}, { passive: true });
+
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  });
+}, { threshold: .12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+let url;
+document.getElementById('pick').addEventListener('change', e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  if (url) URL.revokeObjectURL(url);
+  url = URL.createObjectURL(file);
+  const v = document.getElementById('player');
+  v.src = url;
+  v.hidden = false;
+  v.style.display = 'block';
+  document.getElementById('placeholder').hidden = true;
+});
+</script>
+</body>
+</html>
