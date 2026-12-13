@@ -123,7 +123,7 @@ h3{font:normal 27px/1.2 var(--serif);margin:8px 0 6px}
 /* ---------- trailer ---------- */
 .trailer{display:grid;grid-template-columns:1fr 1.35fr;gap:44px;align-items:center;border-bottom:1px solid var(--line)}
 .video{aspect-ratio:16/9;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);text-align:center;position:relative;overflow:hidden}
-.video video{position:absolute;inset:0;width:100%;height:100%;background:#000}
+.video video,.video iframe{position:absolute;inset:0;width:100%;height:100%;background:#000;border:0}
 .video strong{font:normal 26px var(--serif);letter-spacing:.02em}
 .video p{font-size:13px;color:var(--muted);margin-top:8px}
 
@@ -340,16 +340,16 @@ input[type=file]{display:none}
       <div class="eyebrow">03 / Festival trailer</div>
       <h2>Behind<br>the mask.</h2>
       <p class="small" style="margin-top:14px">A short journey through five lives and the identities they borrow.</p>
-      <a class="button" id="fullscreen-link" href="assets/trailer.mp4" target="_blank" rel="noopener">Watch in full screen <span class="arr">→</span></a>
+      <a class="button" id="fullscreen-link" href="https://www.bilibili.com/video/BV1MtCmzrE1v" target="_blank" rel="noopener">Watch on Bilibili <span class="arr">→</span></a>
     </div>
     <div class="video">
       <div id="placeholder">
         <strong>Borrowed Lives</strong>
         <p>Festival trailer · video to be added</p>
       </div>
-      <video id="player" controls playsinline preload="metadata">
-        <source src="assets/trailer.mp4" type="video/mp4">
-      </video>
+      <iframe id="player" title="Borrowed Lives festival trailer" allowfullscreen
+        src="//player.bilibili.com/player.html?bvid=BV1MtCmzrE1v&autoplay=0&high_quality=1&danmaku=0"
+        scrolling="no" frameborder="0" loading="lazy"></iframe>
     </div>
   </section>
 </main>
@@ -376,15 +376,8 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
 const player = document.getElementById('player');
 const ph = document.getElementById('placeholder');
-const fsLink = document.getElementById('fullscreen-link');
-player.addEventListener('loadedmetadata', () => {
+player.addEventListener('load', () => {
   ph.hidden = true;
-});
-player.addEventListener('error', () => {
-  // 视频文件缺失时保留占位文案，而不是显示一个坏掉的播放器
-  ph.hidden = false;
-  player.style.display = 'none';
-  if (fsLink) fsLink.style.display = 'none';
 });
 </script>
 </body>
