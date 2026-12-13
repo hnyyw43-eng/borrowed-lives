@@ -340,15 +340,16 @@ input[type=file]{display:none}
       <div class="eyebrow">03 / Festival trailer</div>
       <h2>Behind<br>the mask.</h2>
       <p class="small" style="margin-top:14px">A short journey through five lives and the identities they borrow.</p>
-      <label class="button" for="pick">Select trailer video</label>
-      <input id="pick" type="file" accept="video/*">
+      <a class="button" id="fullscreen-link" href="assets/trailer.mp4" target="_blank" rel="noopener">Watch in full screen <span class="arr">→</span></a>
     </div>
     <div class="video">
       <div id="placeholder">
         <strong>Borrowed Lives</strong>
         <p>Festival trailer · video to be added</p>
       </div>
-      <video id="player" controls hidden style="display:none"></video>
+      <video id="player" controls playsinline preload="metadata">
+        <source src="assets/trailer.mp4" type="video/mp4">
+      </video>
     </div>
   </section>
 </main>
@@ -373,17 +374,17 @@ const io = new IntersectionObserver(entries => {
 }, { threshold: .12 });
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-let url;
-document.getElementById('pick').addEventListener('change', e => {
-  const file = e.target.files[0];
-  if (!file) return;
-  if (url) URL.revokeObjectURL(url);
-  url = URL.createObjectURL(file);
-  const v = document.getElementById('player');
-  v.src = url;
-  v.hidden = false;
-  v.style.display = 'block';
-  document.getElementById('placeholder').hidden = true;
+const player = document.getElementById('player');
+const ph = document.getElementById('placeholder');
+const fsLink = document.getElementById('fullscreen-link');
+player.addEventListener('loadedmetadata', () => {
+  ph.hidden = true;
+});
+player.addEventListener('error', () => {
+  // 视频文件缺失时保留占位文案，而不是显示一个坏掉的播放器
+  ph.hidden = false;
+  player.style.display = 'none';
+  if (fsLink) fsLink.style.display = 'none';
 });
 </script>
 </body>
